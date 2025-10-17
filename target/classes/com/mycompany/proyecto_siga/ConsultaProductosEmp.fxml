@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="584.0" prefWidth="942.0" style="-fx-background-color: #ffd558;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.proyecto_siga.controllers.ConsultaProductosEmpController">
+   <children>
+      <HBox alignment="CENTER" prefHeight="106.0" prefWidth="843.0" spacing="220.0">
+         <children>
+            <Label fx:id="lblBienvenida" prefHeight="27.0" prefWidth="502.0" text="¡Bienvenido empleado “nombre”!">
+               <font>
+                  <Font name="Arial Bold" size="24.0" />
+               </font>
+               <HBox.margin>
+                  <Insets right="20.0" />
+               </HBox.margin>
+            </Label>
+            <Button fx:id="btnHacerVenta" mnemonicParsing="false" onAction="#eventBtnHacerVenta" prefHeight="40.0" prefWidth="122.0" style="-fx-background-color: #edeced; -fx-background-radius: 15;" styleClass="boton" stylesheets="@../../../css/estilosExtra.css" text="Hacer Venta">
+               <font>
+                  <Font name="Arial" size="14.0" />
+               </font>
+               <HBox.margin>
+                  <Insets right="10.0" />
+               </HBox.margin>
+            </Button>
+         </children>
+      </HBox>
+      <HBox prefHeight="510.0" prefWidth="999.0">
+         <children>
+            <VBox alignment="TOP_CENTER" prefHeight="463.0" prefWidth="431.0">
+               <children>
+                  <Label prefHeight="30.0" prefWidth="361.0" text="Lista de productos:">
+                     <font>
+                        <Font name="Arial" size="20.0" />
+                     </font>
+                  </Label>
+                  <HBox alignment="CENTER" prefHeight="13.0" prefWidth="294.0" style="-fx-background-color: #ffffff; -fx-background-radius: 15;">
+                     <children>
+                        <ImageView fitHeight="23.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../../images/lupa.png" />
+                           </image>
+                           <HBox.margin>
+                              <Insets right="5.0" />
+                           </HBox.margin>
+                        </ImageView>
+                        <TextField fx:id="txtBusqueda" onKeyTyped="#eventTypeBusqueda" prefHeight="26.0" prefWidth="318.0" promptText="Busca el nombre de un producto..." style="-fx-background-color: #ffffff;">
+                           <font>
+                              <Font name="Arial" size="14.0" />
+                           </font>
+                        </TextField>
+                     </children>
+                     <VBox.margin>
+                        <Insets left="20.0" right="20.0" top="5.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <TableView fx:id="tblProductos" onMouseClicked="#eventTblSelectProd" onSort="#eventSortProductos" prefHeight="396.0" prefWidth="385.0" stylesheets="@../../../css/estilosExtra.css">
+                    <columns>
+                      <TableColumn fx:id="campoNumero" minWidth="9.600006461143494" prefWidth="24.0000022649765" text="#" />
+                      <TableColumn fx:id="campoCategoria" prefWidth="185.06663513183594" text="Categoría" />
+                        <TableColumn fx:id="campoNombre" minWidth="0.0" prefWidth="194.13339233398438" text="Nombre" />
+                    </columns>
+                     <VBox.margin>
+                        <Insets left="16.0" right="10.0" top="15.0" />
+                     </VBox.margin>
+                  </TableView>
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" prefHeight="499.0" prefWidth="510.0">
+               <children>
+                  <Label contentDisplay="CENTER" prefHeight="31.0" prefWidth="468.0" text="Selecciona un producto de la lista para ver su información:">
+                     <font>
+                        <Font name="Arial" size="18.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets bottom="10.0" />
+                     </VBox.margin>
+                  </Label>
+                  <VBox prefHeight="262.0" prefWidth="468.0" style="-fx-background-color: #ffffff;">
+                     <VBox.margin>
+                        <Insets left="20.0" right="20.0" />
+                     </VBox.margin>
+                     <children>
+                        <Label fx:id="lblCabeceraProd" alignment="CENTER" prefHeight="26.0" prefWidth="489.0" style="-fx-background-color: #a6a6a6;" text="Articulo: #          Categoría:" textAlignment="CENTER">
+                           <font>
+                              <Font name="Arial Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <HBox prefHeight="221.0" prefWidth="468.0">
+                           <children>
+                              <VBox alignment="CENTER" prefHeight="222.0" prefWidth="304.0">
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT" prefHeight="34.0" prefWidth="278.0" spacing="5.0">
+                                       <children>
+                                          <Label text="Nombre:">
+                                             <font>
+                                                <Font name="Arial" size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <TextField fx:id="txtNombre" editable="false" prefHeight="26.0" prefWidth="191.0" style="-fx-background-color: #ffffff;">
+                                             <font>
+                                                <Font name="Arial" size="14.0" />
+                                             </font>
+                                          </TextField>
+                                       </children>
+                                       <padding>
+                                          <Insets left="5.0" />
+                                       </padding>
+                                    </HBox>
+                                    <HBox alignment="CENTER_LEFT" prefHeight="34.0" prefWidth="278.0" spacing="5.0">
+                                       <children>
+                                          <Label text="Stock:">
+                                             <font>
+                                                <Font name="Arial" size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <TextField fx:id="txtStock" editable="false" prefHeight="26.0" prefWidth="193.0" style="-fx-background-color: #ffffff;">
+                                             <font>
+                                                <Font name="Arial" size="14.0" />
+                                             </font>
+                                          </TextField>
+                                       </children>
+                                       <padding>
+                                          <Insets left="5.0" />
+                                       </padding>
+                                    </HBox>
+                                    <HBox alignment="CENTER_LEFT" prefHeight="34.0" prefWidth="278.0" spacing="5.0">
+                                       <children>
+                                          <Label text="Precio de venta: $">
+                                             <font>
+                                                <Font name="Arial" size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <TextField fx:id="txtPrecioVenta" editable="false" prefHeight="26.0" prefWidth="116.0" style="-fx-background-color: #ffffff;">
+                                             <font>
+                                                <Font name="Arial" size="14.0" />
+                                             </font>
+                                          </TextField>
+                                       </children>
+                                       <padding>
+                                          <Insets left="5.0" />
+                                       </padding>
+                                    </HBox>
+                                    <HBox alignment="CENTER_LEFT" prefHeight="34.0" prefWidth="278.0" spacing="5.0">
+                                       <children>
+                                          <Label text="Cantidad mínima de alerta:">
+                                             <font>
+                                                <Font name="Arial" size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <TextField fx:id="txtCantMin" editable="false" prefHeight="26.0" prefWidth="68.0" style="-fx-background-color: #ffffff;">
+                                             <font>
+                                                <Font name="Arial" size="14.0" />
+                                             </font>
+                                          </TextField>
+                                       </children>
+                                       <padding>
+                                          <Insets left="5.0" />
+                                       </padding>
+                                    </HBox>
+                                    <HBox alignment="CENTER_LEFT" prefHeight="34.0" prefWidth="278.0" spacing="5.0">
+                                       <children>
+                                          <Label text="Cantidad máxima de alerta:">
+                                             <font>
+                                                <Font name="Arial" size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <TextField fx:id="txtCantMax" editable="false" prefHeight="26.0" prefWidth="63.0" style="-fx-background-color: #ffffff;">
+                                             <font>
+                                                <Font name="Arial" size="14.0" />
+                                             </font>
+                                          </TextField>
+                                       </children>
+                                       <padding>
+                                          <Insets left="5.0" />
+                                       </padding>
+                                    </HBox>
+                                    <HBox alignment="CENTER_LEFT" prefHeight="34.0" prefWidth="278.0" spacing="5.0">
+                                       <children>
+                                          <Label fx:id="lblUnidad" prefHeight="16.0" prefWidth="270.0" text="Unidad: ">
+                                             <font>
+                                                <Font name="Arial" size="14.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                       <padding>
+                                          <Insets left="5.0" />
+                                       </padding>
+                                    </HBox>
+                                 </children>
+                                 <HBox.margin>
+                                    <Insets left="5.0" />
+                                 </HBox.margin>
+                              </VBox>
+                              <VBox alignment="CENTER" prefHeight="222.0" prefWidth="184.0">
+                                 <children>
+                                    <ImageView fx:id="imgProducto" fitHeight="154.0" fitWidth="158.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../../../images/image_placeholder.png" />
+                                       </image>
+                                    </ImageView>
+                                    <Label fx:id="lblCodigo" prefHeight="16.0" prefWidth="159.0" text="Código:">
+                                       <font>
+                                          <Font name="Arial" size="14.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets top="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </children>
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <Button fx:id="btnCerrarSesion" mnemonicParsing="false" onAction="#eventBtnCerrarSesion" prefHeight="44.0" prefWidth="132.0" style="-fx-background-color: #edeced; -fx-background-radius: 20;" styleClass="boton" stylesheets="@../../../css/estilosExtra.css" text="Cerrar sesión">
+                     <font>
+                        <Font name="Arial" size="14.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets top="15.0" />
+                     </VBox.margin>
+                  </Button>
+               </children></VBox>
+         </children>
+      </HBox>
+   </children>
+</VBox>

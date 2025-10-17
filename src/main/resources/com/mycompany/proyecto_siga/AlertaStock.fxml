@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="339.0" prefWidth="496.0" spacing="15.0" style="-fx-background-color: #ffd558;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.proyecto_siga.controllers.AlertaStockController">
+   <children>
+      <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="55.0" prefWidth="423.0" style="-fx-background-color: #2e2e2e; -fx-background-radius: 20;" text="¡ALERTA!" textAlignment="CENTER" textFill="#e73131" VBox.vgrow="ALWAYS">
+         <font>
+            <Font name="Arial" size="48.0" />
+         </font>
+         <padding>
+            <Insets bottom="3.0" />
+         </padding>
+      </Label>
+      <Label fx:id="lblTextoPrincipal" prefHeight="96.0" prefWidth="394.0" text="El producto: &quot;Tipo&quot; “Nombre” tiene stock bajo se recomienda reabastecer." wrapText="true" VBox.vgrow="ALWAYS">
+         <font>
+            <Font name="Arial" size="18.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblContacto" alignment="CENTER" prefHeight="22.0" prefWidth="422.0" text="Contacto del proveedor:" wrapText="true" VBox.vgrow="ALWAYS">
+         <font>
+            <Font name="Arial" size="18.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblProvContacto1" prefHeight="22.0" prefWidth="393.0" text="Opcion 1: &quot;Correo&quot;" VBox.vgrow="ALWAYS">
+         <font>
+            <Font name="Arial" size="18.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblProvContacto2" prefHeight="22.0" prefWidth="392.0" text="Opcion 2: &quot;Numero&quot;" VBox.vgrow="ALWAYS">
+         <font>
+            <Font name="Arial" size="18.0" />
+         </font>
+      </Label>
+      <HBox alignment="CENTER" prefHeight="45.0" prefWidth="475.0" spacing="40.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label fx:id="lblStock" text="Stock actual: " HBox.hgrow="ALWAYS">
+               <font>
+                  <Font name="Arial" size="18.0" />
+               </font>
+            </Label>
+            <Button fx:id="btnHacerVenta" mnemonicParsing="false" onAction="#eventBtnHacerVenta" prefHeight="32.0" prefWidth="90.0" style="-fx-background-color: #edeced; -fx-background-radius: 15;" styleClass="boton" stylesheets="@../../../css/estilosExtra.css" text="OK" HBox.hgrow="ALWAYS">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </Button>
+         </children>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+   </padding>
+</VBox>

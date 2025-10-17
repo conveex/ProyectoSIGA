@@ -1,0 +1,31 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 28 nov. 2024, 19:02:14
+    Author     : salut
+*/
+.boton:hover {
+    -fx-background-color: #d2b458; /* Un poco más oscuro */
+    -fx-scale-x: 1.1; /* Aumentar tamaño horizontalmente */
+    -fx-scale-y: 1.1; /* Aumentar tamaño verticalmente */
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 6, 0, 0, 1); /* Sombra opcional */
+}
+
+.table-view .column-header {
+    -fx-background-color: #a6a6a6; /* Color de fondo del encabezado */
+    -fx-font-family: "Arial";      /* Fuente Arial */
+    -fx-font-size: 14px;           /* Tamaño de fuente */
+    -fx-alignment: CENTER;   
+}
+
+.combo-box {
+    -fx-font-family: Arial;
+    -fx-font-size: 14px;
+}
+
+/* Centrar el texto dentro de los ComboBox */
+.combo-box .text {
+    -fx-alignment: center;
+}

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="534.0" prefWidth="950.0" style="-fx-background-color: #ffd558;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.proyecto_siga.controllers.ConsultaVentasController">
+   <children>
+      <HBox alignment="CENTER" prefHeight="59.0" prefWidth="715.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Button fx:id="btnProductos" mnemonicParsing="false" onAction="#eventBtnProductos" prefHeight="34.0" prefWidth="107.0" style="-fx-background-color: #edeced; -fx-background-radius: 20;" styleClass="boton" stylesheets="@../../../css/estilosExtra.css" text="Ver productos" HBox.hgrow="ALWAYS">
+               <font>
+                  <Font name="Arial" size="14.0" />
+               </font>
+            </Button>
+            <Label alignment="CENTER" contentDisplay="CENTER" prefWidth="197.6" text="Lista de ventas" textAlignment="CENTER" HBox.hgrow="ALWAYS">
+               <font>
+                  <Font name="Arial Bold" size="24.0" />
+               </font>
+               <HBox.margin>
+                  <Insets left="200.0" right="105.0" />
+               </HBox.margin>
+            </Label>
+            <Button fx:id="btnVenta" mnemonicParsing="false" onAction="#eventBtnVenta" prefHeight="34.0" prefWidth="100.0" style="-fx-background-color: #edeced; -fx-background-radius: 20;" styleClass="boton" stylesheets="@../../../css/estilosExtra.css" text="Hacer venta" HBox.hgrow="ALWAYS">
+               <font>
+                  <Font name="Arial" size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnCompras" mnemonicParsing="false" onAction="#eventBtnCompras" prefHeight="34.0" prefWidth="100.0" style="-fx-background-color: #edeced; -fx-background-radius: 20;" styleClass="boton" stylesheets="@../../../css/estilosExtra.css" text="Ver compras" HBox.hgrow="ALWAYS">
+               <font>
+                  <Font name="Arial" size="14.0" />
+               </font>
+               <HBox.margin>
+                  <Insets left="10.0" />
+               </HBox.margin>
+            </Button>
+         </children>
+      </HBox>
+      <HBox alignment="CENTER" prefHeight="0.0" prefWidth="715.0" VBox.vgrow="ALWAYS">
+         <children>
+            <HBox alignment="CENTER" fillHeight="false" style="-fx-background-color: #ffffff; -fx-background-radius: 35;" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label style="-fx-background-color: #ffffff; -fx-background-radius: 15;" text="Ordenar por:" HBox.hgrow="ALWAYS">
+                     <font>
+                        <Font name="Arial" size="18.0" />
+                     </font>
+                  </Label>
+                  <ComboBox fx:id="comboBoxOrden" onAction="#eventComboBox" onMouseClicked="#eventClickComboBox" prefWidth="150.0" style="-fx-background-color: #edeced; -fx-background-radius: 15;" styleClass="combo-box" stylesheets="@../../../css/estilosExtra.css" visibleRowCount="6" HBox.hgrow="ALWAYS" />
+               </children>
+               <HBox.margin>
+                  <Insets left="200.0" right="200.0" />
+               </HBox.margin>
+            </HBox>
+         </children>
+      </HBox>
+      <TableView fx:id="tblVentas" onSort="#eventSortVentas" prefHeight="345.0" prefWidth="715.0" stylesheets="@../../../css/estilosExtra.css" VBox.vgrow="ALWAYS">
+        <columns>
+          <TableColumn fx:id="campoNumero" prefWidth="27.999999403953552" text="#" />
+          <TableColumn fx:id="campoFecha" prefWidth="76.80001258850098" text="Fecha" />
+            <TableColumn fx:id="campoHora" prefWidth="61.59998321533203" text="Hora" />
+            <TableColumn fx:id="campoUsuario" prefWidth="107.20002746582031" text="Personal" />
+            <TableColumn fx:id="campoTransaccion" prefWidth="140.79998779296875" text="Transacción" />
+            <TableColumn fx:id="campoProducto" minWidth="0.0" prefWidth="335.2000427246094" text="Producto" />
+            <TableColumn fx:id="campoCant" minWidth="0.0" text="Cantidad" />
+            <TableColumn fx:id="campoPrecio" prefWidth="97.5999755859375" text="Precio total" />
+        </columns>
+         <VBox.margin>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </VBox.margin>
+      </TableView>
+   </children>
+</VBox>

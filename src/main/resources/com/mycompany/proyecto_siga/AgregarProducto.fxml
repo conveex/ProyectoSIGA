@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="573.0" prefWidth="870.0" style="-fx-background-color: #ffd558;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.proyecto_siga.controllers.AgregarProductoController">
+   <children>
+      <HBox alignment="CENTER" prefHeight="86.0" prefWidth="824.0" spacing="10.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Button fx:id="btnVerProductos" mnemonicParsing="false" onAction="#eventBtnVerProductos" prefHeight="34.0" prefWidth="108.0" style="-fx-background-color: #edeced; -fx-background-radius: 20;" styleClass="boton" stylesheets="@../../../css/estilosExtra.css" text="Ver productos" HBox.hgrow="ALWAYS">
+               <font>
+                  <Font name="Arial" size="14.0" />
+               </font>
+               <HBox.margin>
+                  <Insets right="340.0" />
+               </HBox.margin>
+            </Button>
+            <Button fx:id="btnHacerVenta" mnemonicParsing="false" onAction="#eventBtnHacerVenta" prefHeight="34.0" prefWidth="108.0" style="-fx-background-color: #edeced; -fx-background-radius: 20;" styleClass="boton" stylesheets="@../../../css/estilosExtra.css" text="Hacer venta">
+               <font>
+                  <Font name="Arial" size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnVerCompras" mnemonicParsing="false" onAction="#eventBtnVerCompras" prefHeight="34.0" prefWidth="108.0" style="-fx-background-color: #edeced; -fx-background-radius: 20;" styleClass="boton" stylesheets="@../../../css/estilosExtra.css" text="Ver compras">
+               <font>
+                  <Font name="Arial" size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnVerVentas" mnemonicParsing="false" onAction="#eventBtnVerVentas" prefHeight="34.0" prefWidth="108.0" style="-fx-background-color: #edeced; -fx-background-radius: 20;" styleClass="boton" stylesheets="@../../../css/estilosExtra.css" text="Ver ventas">
+               <font>
+                  <Font name="Arial" size="14.0" />
+               </font>
+            </Button>
+         </children>
+      </HBox>
+      <HBox alignment="CENTER" prefHeight="42.0" prefWidth="824.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label text="Para añadir un nuevo producto porfavor llene todos los campos:" HBox.hgrow="ALWAYS">
+               <font>
+                  <Font name="Arial" size="24.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+      <Label fx:id="lblError" textAlignment="CENTER" textFill="#ff2922" VBox.vgrow="ALWAYS">
+         <font>
+            <Font name="Arial" size="14.0" />
+         </font>
+      </Label>
+      <HBox prefHeight="402.0" prefWidth="824.0" spacing="20.0" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox alignment="TOP_CENTER" prefHeight="258.0" prefWidth="195.0" style="-fx-background-color: #ffffff; -fx-background-radius: 5;" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="24.0" prefWidth="1000.0" style="-fx-background-color: #a6a6a6;" text="Nuevo producto" textAlignment="CENTER" VBox.vgrow="ALWAYS">
+                     <font>
+                        <Font name="Arial Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <HBox prefHeight="311.0" prefWidth="440.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <VBox alignment="CENTER_LEFT" prefHeight="321.0" prefWidth="306.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                                 <children>
+                                    <Label fx:id="lblNombre" text="Nombre:" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font name="Arial" size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="txtNombreProd" onKeyTyped="#eventTypeNombreProd" prefHeight="26.0" prefWidth="185.0" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font name="Arial" size="14.0" />
+                                       </font>
+                                    </TextField>
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                                 <children>
+                                    <Label fx:id="lblStock1" text="Categoría:" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font name="Arial" size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <ComboBox fx:id="cBoxCategoria" onAction="#eventBoxCategoria" onMouseClicked="#eventClickBoxCategoria" onShown="#eventShowBoxCategoria" prefHeight="26.0" prefWidth="220.0" style="-fx-background-color: #b9b9b9; -fx-background-radius: 15;" styleClass="combo-box" stylesheets="@../../../css/estilosExtra.css" HBox.hgrow="ALWAYS" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                                 <children>
+                                    <Label fx:id="lblStock" text="Stock:" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font name="Arial" size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="txtStock" onKeyTyped="#eventTypeStock" prefHeight="26.0" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font name="Arial" size="14.0" />
+                                       </font>
+                                    </TextField>
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                                 <children>
+                                    <Label fx:id="lblPrecioVenta1" text="Precio de compra: $" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font name="Arial" size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="txtPrecioCompra" onKeyTyped="#eventTypePrecioCompra" prefHeight="26.0" prefWidth="96.0" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font name="Arial" size="14.0" />
+                                       </font>
+                                    </TextField>
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                                 <children>
+                                    <Label fx:id="lblPrecioVenta" text="Precio de venta: $" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font name="Arial" size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="txtPrecioVenta" onKeyTyped="#eventTypePrecioVenta" prefHeight="26.0" prefWidth="95.0" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font name="Arial" size="14.0" />
+                                       </font>
+                                    </TextField>
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                                 <children>
+                                    <Label fx:id="lblCantMin" text="Cantidad mínima de alerta:" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font name="Arial" size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="txtCantMin" onKeyTyped="#eventTypeCantMin" prefHeight="26.0" prefWidth="43.0" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font name="Arial" size="14.0" />
+                                       </font>
+                                    </TextField>
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                                 <children>
+                                    <Label fx:id="lblCantMax" text="Cantidad máxima de alerta:" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font name="Arial" size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="txtCantMax" onKeyTyped="#eventTypeCantMax" prefHeight="26.0" prefWidth="46.0" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font name="Arial" size="14.0" />
+                                       </font>
+                                    </TextField>
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0">
+                                 <children>
+                                    <Label fx:id="lblCantMax2" text="Unidad:" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font name="Arial" size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="txtUnidad" disable="true" onKeyTyped="#eventTypeCantMax" prefHeight="26.0" prefWidth="46.0" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font name="Arial" size="14.0" />
+                                       </font>
+                                    </TextField>
+                                    <ComboBox fx:id="cBoxUnidad" onAction="#eventBoxUnidad" onMouseClicked="#eventClickBoxUnidad" onShown="#eventShowBoxUnidad" prefHeight="26.0" prefWidth="150.0" style="-fx-background-color: #b9b9b9; -fx-background-radius: 15;" styleClass="combo-box" stylesheets="@../../../css/estilosExtra.css" visibleRowCount="100" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                                 <children>
+                                    <Label fx:id="lblStock2" text="Código:" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font name="Arial" size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="txtCodigo" onKeyTyped="#eventTypeCodigo" prefHeight="26.0" prefWidth="119.0" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font name="Arial" size="14.0" />
+                                       </font>
+                                    </TextField>
+                                 </children>
+                              </HBox>
+                           </children>
+                           <padding>
+                              <Insets left="5.0" right="5.0" />
+                           </padding>
+                           <HBox.margin>
+                              <Insets top="5.0" />
+                           </HBox.margin>
+                        </VBox>
+                        <VBox alignment="CENTER" prefHeight="234.0" prefWidth="132.0" spacing="10.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="Imagen:" textAlignment="CENTER">
+                                 <font>
+                                    <Font name="Arial" size="18.0" />
+                                 </font>
+                              </Label>
+                              <Button fx:id="btnImagen" alignment="CENTER" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" onAction="#eventBtnImagen" prefHeight="154.0" prefWidth="142.0" style="-fx-background-color: #ffffff;" styleClass="boton" stylesheets="@../../../css/estilosExtra.css" textAlignment="CENTER" VBox.vgrow="ALWAYS">
+                                 <graphic>
+                                    <ImageView fx:id="imageProducto" fitHeight="168.0" fitWidth="160.0" onMouseClicked="#eventClickImage" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../../../images/mas_simbolo.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                              </Button>
+                           </children>
+                           <HBox.margin>
+                              <Insets right="5.0" />
+                           </HBox.margin>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox alignment="TOP_CENTER" prefHeight="335.0" prefWidth="122.0" style="-fx-background-color: #ffffff; -fx-background-radius: 5;" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="78.0" prefWidth="1000.0" style="-fx-background-color: #a6a6a6;" text="Proveedor del producto" textAlignment="CENTER" VBox.vgrow="ALWAYS">
+                     <font>
+                        <Font name="Arial Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="293.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Label fx:id="lblCantMax16" text="Seleccione uno:" HBox.hgrow="ALWAYS">
+                           <font>
+                              <Font name="Arial" size="14.0" />
+                           </font>
+                        </Label>
+                        <ComboBox fx:id="cBoxProveedor" onAction="#eventBoxProveedor" onMouseClicked="#eventClickBoxProv" onShown="#eventShowBoxProv" prefWidth="150.0" style="-fx-background-color: #b9b9b9; -fx-background-radius: 15;" styleClass="combo-box" stylesheets="@../../../css/estilosExtra.css" visibleRowCount="100" HBox.hgrow="ALWAYS" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Label fx:id="lblCantMax1" text="Nombre:" HBox.hgrow="ALWAYS">
+                           <font>
+                              <Font name="Arial" size="14.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="txtNombreProv" disable="true" onKeyTyped="#eventTypeNombreProv" prefHeight="26.0" prefWidth="46.0" HBox.hgrow="ALWAYS">
+                           <font>
+                              <Font name="Arial" size="14.0" />
+                           </font>
+                        </TextField>
+                     </children>
+                     <padding>
+                        <Insets left="5.0" right="5.0" />
+                     </padding>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Label fx:id="lblCantMax11" text="Correo:" HBox.hgrow="ALWAYS">
+                           <font>
+                              <Font name="Arial" size="14.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="txtCorreo" disable="true" onKeyTyped="#eventTypeCorreo" prefHeight="26.0" prefWidth="46.0" HBox.hgrow="ALWAYS">
+                           <font>
+                              <Font name="Arial" size="14.0" />
+                           </font>
+                        </TextField>
+                     </children>
+                     <padding>
+                        <Insets left="5.0" right="5.0" />
+                     </padding>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Label fx:id="lblCantMax12" text="Teléfono:" HBox.hgrow="ALWAYS">
+                           <font>
+                              <Font name="Arial" size="14.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="txtTelefono" disable="true" onKeyTyped="#eventTypeTelefono" prefHeight="26.0" prefWidth="46.0" HBox.hgrow="ALWAYS">
+                           <font>
+                              <Font name="Arial" size="14.0" />
+                           </font>
+                        </TextField>
+                     </children>
+                     <padding>
+                        <Insets left="5.0" right="5.0" />
+                     </padding>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Label fx:id="lblCantMax13" text="RFC:" HBox.hgrow="ALWAYS">
+                           <font>
+                              <Font name="Arial" size="14.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="txtRFC" disable="true" onKeyTyped="#eventTypeRFC" prefHeight="26.0" prefWidth="46.0" HBox.hgrow="ALWAYS">
+                           <font>
+                              <Font name="Arial" size="14.0" />
+                           </font>
+                        </TextField>
+                     </children>
+                     <padding>
+                        <Insets left="5.0" right="5.0" />
+                     </padding>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Label fx:id="lblCantMax14" text="Empresa:" HBox.hgrow="ALWAYS">
+                           <font>
+                              <Font name="Arial" size="14.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="txtEmpresa" disable="true" onKeyTyped="#eventTypeEmpresa" prefHeight="26.0" prefWidth="46.0" HBox.hgrow="ALWAYS">
+                           <font>
+                              <Font name="Arial" size="14.0" />
+                           </font>
+                        </TextField>
+                     </children>
+                     <padding>
+                        <Insets left="5.0" right="5.0" />
+                     </padding>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Label fx:id="lblCantMax15" text="Tipo de transacción:" HBox.hgrow="ALWAYS">
+                           <font>
+                              <Font name="Arial" size="14.0" />
+                           </font>
+                        </Label>
+                        <ComboBox fx:id="cBoxTransaccion" disable="true" onAction="#eventBoxTransaccion" onMouseClicked="#eventClickTransaccion" prefWidth="150.0" style="-fx-background-color: #b9b9b9; -fx-background-radius: 15;" styleClass="combo-box" stylesheets="@../../../css/estilosExtra.css" />
+                     </children>
+                     <padding>
+                        <Insets left="5.0" right="5.0" />
+                     </padding>
+                  </HBox>
+               </children>
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+            </VBox>
+         </children>
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+      </HBox>
+      <Button fx:id="btnAnadir" mnemonicParsing="false" onAction="#eventBtnAnadir" prefHeight="62.0" prefWidth="129.0" style="-fx-background-color: #edeced; -fx-background-radius: 30;" styleClass="boton" stylesheets="@../../../css/estilosExtra.css" text="Añadir" VBox.vgrow="ALWAYS">
+         <font>
+            <Font name="Arial" size="18.0" />
+         </font>
+         <VBox.margin>
+            <Insets bottom="15.0" />
+         </VBox.margin>
+      </Button>
+   </children>
+</VBox>
